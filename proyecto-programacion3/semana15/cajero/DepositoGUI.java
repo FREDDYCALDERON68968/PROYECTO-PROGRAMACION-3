@@ -1,0 +1,5 @@
+import javax.swing.JOptionPane;
+public class DepositoGUI {
+ static int leerMonto(String t){int m=Integer.parseInt(t.trim());if(m<=0)throw new IllegalArgumentException("El monto debe ser mayor que cero");return m;}
+ public static void main(String[]x){Cuenta c=new Cuenta("Ana",100);String t=JOptionPane.showInputDialog(null,"Monto a depositar:","Cajero",JOptionPane.QUESTION_MESSAGE);if(t==null)return;try{c.depositar(leerMonto(t));JOptionPane.showMessageDialog(null,"Deposito aceptado. Saldo: $"+c.getSaldo(),"Cajero",JOptionPane.INFORMATION_MESSAGE);}catch(NumberFormatException e){JOptionPane.showMessageDialog(null,"Escriba solo numeros: \""+t+"\"","Dato invalido",JOptionPane.ERROR_MESSAGE);}catch(IllegalArgumentException e){JOptionPane.showMessageDialog(null,e.getMessage(),"Monto invalido",JOptionPane.WARNING_MESSAGE);}}
+}
